@@ -33,7 +33,7 @@
     --bg: #FAF8F3;
     --text: #1C1B18;
     --text-muted: #5A564E;
-    --meta: #8A847A;
+    --meta: #6B655B;
     --accent: #6B2C2C;
     --accent-hover: #8B3838;
     --rule: #D9D3C5;
@@ -52,6 +52,7 @@
   * { box-sizing: border-box; }
 
   html { scroll-behavior: smooth; }
+  section[id] { scroll-margin-top: 40px; }
 
   body {
     margin: 0;
@@ -178,6 +179,28 @@
     nav.toc li { font-size: 16px; }
   }
 
+  /* Wide screens: the index sits in the left margin and stays in view.
+     The reading column keeps its width and stays centred. */
+  @media (min-width: 1240px) {
+    .layout {
+      display: grid;
+      grid-template-columns: 208px minmax(0, 1fr);
+      column-gap: 56px;
+      margin-left: -264px;
+    }
+    nav.toc {
+      position: sticky;
+      top: 40px;
+      align-self: start;
+      margin: 72px 0 0;
+      padding: 0;
+      border: 0;
+    }
+    nav.toc ol { grid-template-columns: 1fr; gap: 12px; }
+    nav.toc li { font-size: 16px; line-height: 1.35; }
+    nav.toc a[aria-current] { color: var(--accent); }
+  }
+
   /* DISCLAIMER */
   .disclaimer {
     font-family: var(--font-ui);
@@ -267,6 +290,15 @@
     color: var(--accent);
     font-weight: 500;
   }
+
+  section.intro a,
+  .reading-blurb a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+  section.intro a:hover,
+  .reading-blurb a:hover { color: var(--accent-hover); }
 
   /* SECTION HEADINGS */
   h2.section-title {
@@ -664,21 +696,6 @@
 
 <main>
 
-<div class="disclaimer">
-  <strong>A Canadian perspective</strong>
-  This list is curated from a Canadian vantage point. It reflects the concerns, institutions, and policy debates that matter most for Canadian public servants, executives, and citizens &mdash; and leans toward Canadian authors, cases, and sources where they&rsquo;re the most useful available. It&rsquo;s meant to be broadly useful to anyone getting up to speed on AI policy, but it isn&rsquo;t neutral, and it doesn&rsquo;t pretend to be.
-</div>
-
-<section class="intro">
-  <p>The gap between how fast AI is moving and how well most of us understand it keeps growing. If you&rsquo;re a policy advisor, executive, journalist, or curious citizen, you probably don&rsquo;t need another breathless take. You need a map &mdash; a curated set of things worth reading, watching, and listening to that will actually help you think.</p>
-
-  <p>This list is built from the reading list of <a href="https://github.com/jaxson/ai-policy-course" target="_blank" rel="noopener"><em>PPG2012H: Applied AI Systems and Governance</em></a>, the master&rsquo;s course I teach at the University of Toronto&rsquo;s Munk School of Global Affairs &amp; Public Policy. It&rsquo;s organized into seven themes &mdash; from how the technology actually works, to the global supply chain, safety, regulation, and where Canada goes next.</p>
-
-  <p>You don&rsquo;t need to read everything. If you have an hour, start with the article and video below, then pick up the book. If you have a weekend, pick a theme that interests you. If you have a month, treat it as a syllabus. Everything here is free to access or available through a library.</p>
-
-  <p>One caveat: I don&rsquo;t necessarily agree with every perspective on this list. Some of these pieces disagree sharply with each other &mdash; and with me. That&rsquo;s the point. The goal isn&rsquo;t to hand you a consensus view but to give you the strongest versions of the arguments you&rsquo;ll need to wrestle with if you&rsquo;re going to think seriously about AI policy.</p>
-</section>
-
 <section class="start-here" id="start-here">
   <h2>Start Here</h2>
   <p class="sub">Four essentials. One course, one article, one video, one book.</p>
@@ -728,6 +745,23 @@
   </article>
 </section>
 
+<div class="disclaimer">
+  <strong>A Canadian perspective</strong>
+  This list is curated from a Canadian vantage point. It reflects the concerns, institutions, and policy debates that matter most for Canadian public servants, executives, and citizens &mdash; and leans toward Canadian authors, cases, and sources where they&rsquo;re the most useful available. It&rsquo;s meant to be broadly useful to anyone getting up to speed on AI policy, but it isn&rsquo;t neutral, and it doesn&rsquo;t pretend to be.
+</div>
+
+<section class="intro">
+  <p>The gap between how fast AI is moving and how well most of us understand it keeps growing. If you&rsquo;re a policy advisor, executive, journalist, or curious citizen, you probably don&rsquo;t need another breathless take. You need a map &mdash; a curated set of things worth reading, watching, and listening to that will actually help you think.</p>
+
+  <p>This list is built from the reading list of <a href="https://github.com/jaxson/ai-policy-course" target="_blank" rel="noopener"><em>PPG2012H: Applied AI Systems and Governance</em></a>, the master&rsquo;s course I teach at the University of Toronto&rsquo;s Munk School of Global Affairs &amp; Public Policy. It&rsquo;s organized into seven themes &mdash; from how the technology actually works, to the global supply chain, safety, regulation, and where Canada goes next.</p>
+
+  <p>You don&rsquo;t need to read everything. If you have an hour, start with the article and video above, then pick up the book. If you have a weekend, pick a theme that interests you. If you have a month, treat it as a syllabus. Everything here is free to access or available through a library.</p>
+
+  <p>One caveat: I don&rsquo;t necessarily agree with every perspective on this list. Some of these pieces disagree sharply with each other &mdash; and with me. That&rsquo;s the point. The goal isn&rsquo;t to hand you a consensus view but to give you the strongest versions of the arguments you&rsquo;ll need to wrestle with if you&rsquo;re going to think seriously about AI policy.</p>
+</section>
+
+<div class="layout">
+
 <!-- TABLE OF CONTENTS -->
 <nav class="toc" aria-label="Themes">
   <span class="toc-label">The Seven Themes</span>
@@ -741,6 +775,8 @@
     <li><a href="#road-ahead">The Road Ahead</a></li>
   </ol>
 </nav>
+
+<div class="content">
 
 <!-- THEME 1 -->
 <section id="foundations">
@@ -1349,6 +1385,9 @@
   <strong>Get in touch.</strong> Questions, corrections, or reading suggestions are welcome at <a href="mailto:jaxson.khan@utoronto.ca">jaxson.khan@utoronto.ca</a>.
 </div>
 
+</div>
+</div>
+
 <script>
   (function() {
     var form = document.querySelector('form[name="subscribe"]');
@@ -1383,6 +1422,24 @@
         })
         .finally(function() { btn.disabled = false; });
     });
+  })();
+</script>
+
+<script>
+  // Mark the theme being read in the index.
+  (function() {
+    if (!window.IntersectionObserver) return;
+    var links = [].slice.call(document.querySelectorAll('nav.toc a'));
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        links.forEach(function(a) {
+          if (a.hash !== '#' + e.target.id) return;
+          if (e.isIntersecting) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-25% 0px -75% 0px' });
+    links.forEach(function(a) { io.observe(document.querySelector(a.hash)); });
   })();
 </script>
 
